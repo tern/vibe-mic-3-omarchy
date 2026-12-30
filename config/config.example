@@ -1,0 +1,27 @@
+# Vibe Mic 3 (Omarchy Linux) configuration
+# Path: ~/.config/vibe-mic-3/config
+# Changes take effect after restarting: systemctl --user restart vibe-mic-3.service
+
+# 1 = start paused (recommended; resume with `vibe-mic-3 resume` or `vibe-mic-3 toggle`)
+# 0 = start listening immediately on login
+START_PAUSED=1
+
+# Toggle individual transmitter gestures (1 = enabled, 0 = disabled)
+ENABLE_LINK=1
+ENABLE_POWER_TAP=1
+ENABLE_POWER_DOUBLE=1
+
+# Desktop notification via notify-send on restore failure (1 = on, 0 = off)
+NOTIFY=1
+
+# Command executed on link-button single tap.
+# Default calls Omarchy's built-in dictation toggle (falls back to legacy voxtype).
+LINK_CMD="if command -v omarchy-dictation >/dev/null 2>&1; then omarchy-dictation toggle; elif command -v voxtype >/dev/null 2>&1; then voxtype record toggle; fi"
+
+# Command executed on power-button single tap (stops recording first, waits for confirmation).
+# On Wayland/Hyprland, wtype is preinstalled in Omarchy.
+# If an XWayland/Electron app ignores wtype, you can replace this with ydotool.
+POWER_TAP_CMD="wtype -k Return"
+
+# Command executed on power-button double tap (restores noise cancellation first).
+POWER_DOUBLE_CMD="wtype -M ctrl -k z -m ctrl"

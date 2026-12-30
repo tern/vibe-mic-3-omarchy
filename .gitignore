@@ -1,0 +1,5 @@
+vibe-mic-3
+tests/test_bridge
+tests/test_pulse
+*.o
+.DS_Store
